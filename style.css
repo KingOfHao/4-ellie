@@ -6,6 +6,10 @@
     font-family: 'LeagueScript';
     src: url('fonts/LeagueScript.woff2') format('woff2');
 }
+@font-face {
+    font-family: 'Pecita';
+    src: url('fonts/Pecita.woff2') format('woff2');
+}
 #display{
     display: flex;
     position: absolute;
@@ -171,14 +175,15 @@ body{
     height: 100dvh;
 }
 #a1a{
-    display: none;
-    font-family: 'LeagueScript', sans-serif;
+    display: flex;
+    font-family: 'Courier New', Courier, monospace;
     justify-content: center;
     align-items: center;
     text-align: center;
     color: #e1e6e3;
     white-space: pre-line;
-    font-size: 40px;
+    padding: clamp(30px, 8vh, 100px) clamp(15px, 5vw, 60px);
+    font-size: clamp(22px, 4vw, 40px);
     font-weight: 1000;
     transition: 0.5s ease-in-out;
     margin-bottom: 5px;
