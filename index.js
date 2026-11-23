@@ -4,11 +4,9 @@
 let x = 0;
 let y;
 let z;
-var voiceMessage = new Audio('media/voice-message.mp3');
 var lightSwitch = new Audio('media/lightSwitchSound.mp3');
 
-const e7a = document.getElementById("a7a");
-const e8a = document.getElementById("a8a");
+const a1a = document.getElementById("a1a");
 
 function notification(text){
     document.getElementById("notification").textContent = text;
@@ -30,7 +28,7 @@ function createElement(element, id, parent) {
 }
 function main() {
     lightSwitch.currentTime = 0;
-    document.getElementById("a1a").style.opacity = 0;
+    a1a.style.opacity = 0;
     document.getElementById("a1b").style.opacity = 0;
     setTimeout(() => removeElementOpacity("upper"), 1000);
     setTimeout(() => lightSwitch.play(), 1000);
@@ -46,17 +44,17 @@ function main() {
             removeElement("verify");
             removeElement("login");
             text("a1b", "Hello ellie")
-            text("a1a", "Cái web mà tôi nói nè\nDùng để nhắn tin thôi chứ chả làm được gì hết\nBà cần gì thì nhắn tui\nhttps://chatbox-orcin.vercel.app/\n(tin nhắn sẽ tự xóa sau 100 tin)\n\nNhớ lưu link nha ;)")
+            a1a.style.display = "block";
         }, 500);
     }, 4000);
     setTimeout(() => {document.getElementById("a1b").style.opacity = 1;}, 8000);
     setTimeout(() => {
         document.getElementById("a1b").style.opacity = 0;
         setTimeout(() => {
-            voiceMessage.play();
-            setTimeout(() => {
-                a1a.style.opacity = 1;
-            }, 63000)
+            text("a1a", "And if you are still here, Ellie,\n\nI do not want to say if we can get back or something; just to be clear, we should not get back together right now.\n\nForgive me if I have always done you wrong. Regret makes me feel down right now; I already knew that I should have treated you badly. And even when I had a chance, I slipped it out. Obviously, I am too immature, and at the same time, I love you too much, so I could not handle my emotions. The distance is just one of those factors.\nI feel like my brain is overloading and my heart is being squeezed; I want to breathe and am in need of feeling joy or happiness. However, I will take these feelings and learn to balance them instead of ignoring them because I want to see this as a major lesson of my life.\nI am missing you, but I force myself to not check your profile or anything relating to it. And I hope you are doing the same if you still miss me. As long as you hate me, it might be just your anger. Whether you fall in love with someone, do not choose them with a lower standard due to what you have gotten harmed. The most important thing is to live your own life and be happy.\n\nNo, I am not hoping; I just stay here. You can stay or go; it does not really matter anymore, but if you have a boyfriend, just let everyone know, including me, so I will not look dumb.\n\n- self-expression");
+        }, 2000);
+        setTimeout(() => {
+            a1a.style.opacity = 1;
         }, 3000);
     }, 10000);
 }
