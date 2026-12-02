@@ -48,7 +48,7 @@ function main() {
     }, 800);
     setTimeout(() => {document.getElementById("a1b").style.opacity = 0;}, 5600);
     setTimeout(() => {
-        text("a1a", "Tui thấy mà, bà vẫn còn nhớ chuyện đó, vẫn còn buồn vì những chuyện đã qua và vẫn giận tui nhưng bà vẫn muốn thử lại lần nữa vì muốn lại được cảm nhận thứ tình cảm đó.\nNhưng chỉ là tui nhớ mà vẫn chưa sẵn sàng thôi. Tui còn đau sau buổi tối hôm đó, tui thực sự cần thời gian do tui không muốn tiếp tục khi cảm xúc tui còn chưa ổn định.\nBà buồn nhiều tui cũng xót, tích cực lên nha!");
+        text("a1a", "Tui thấy mà, bà vẫn còn nhớ chuyện đó, vẫn còn buồn vì những chuyện đã qua và vẫn giận tui nhưng bà vẫn muốn thử lại lần nữa vì muốn lại được cảm nhận thứ tình cảm đó.\nKhông quên hay thù gì cả chỉ là tui nhớ mà vẫn chưa sẵn sàng thôi. Tui còn đau sau buổi tối hôm đó, tui thực sự cần thời gian do tui không muốn tiếp tục khi cảm xúc tui còn chưa ổn định.\nBà buồn nhiều tui cũng xót, tích cực lên nha!");
     }, 2000);
     setTimeout(() => {a1a.style.opacity = 1;}, 7600);
 }
