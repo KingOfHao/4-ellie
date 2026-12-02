@@ -34,7 +34,6 @@ function main() {
         removeElementOpacity("upper");
         removeElementOpacity("text");
         removeElementOpacity("verify");
-        removeElementOpacity("login");
         setTimeout(() => {
             removeElement("upper");
             removeElement("text");
