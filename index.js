@@ -51,7 +51,7 @@ function main() {
     setTimeout(() => {
         document.getElementById("a1b").style.opacity = 0;
         setTimeout(() => {
-            text("a1a", "Ùm tui là tui thấy mà, bà vẫn còn nhớ chuyện đó những vẫn muốn thử lại lần nữa. Không thù hay không quên gì cả chỉ là tui nhớ mà vẫn chưa sẵn sàng, tui vẫn còn đau sau buổi tối hôm đó, tui thực sự cần thời gian, thứ lỗi cho tui, tui không muốn tiếp tục khi cảm xúc tui vẫn chưa ổn định. Bà buồn nhiều tui cũng xót, tích cực lên nha!");
+            text("a1a", "Ùm tui là tui thấy mà, bà vẫn còn nhớ chuyện đó những vẫn muốn thử lại lần nữa. Không thù hay không quên gì cả chỉ là tui nhớ mà vẫn chưa sẵn sàng, tui vẫn còn đau sau buổi tối hôm đó, tui thực sự cần thời gian, tui không muốn tiếp tục khi cảm xúc tui vẫn chưa ổn định. Bà buồn nhiều tui cũng xót, tích cực lên nha!");
         }, 2000);
         setTimeout(() => {
             a1a.style.opacity = 1;
