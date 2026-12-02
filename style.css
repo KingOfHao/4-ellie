@@ -179,7 +179,7 @@ body{
     font-family: 'Courier New', Courier, monospace;
     justify-content: center;
     align-items: center;
-    text-align: center;
+    text-align: left;
     color: #e1e6e3;
     white-space: pre-line;
     padding: clamp(30px, 8vh, 100px) clamp(15px, 5vw, 60px);
