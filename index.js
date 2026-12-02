@@ -30,14 +30,11 @@ function main() {
     lightSwitch.currentTime = 0;
     a1a.style.opacity = 0;
     document.getElementById("a1b").style.opacity = 0;
-    setTimeout(() => removeElementOpacity("upper"), 1000);
-    setTimeout(() => lightSwitch.play(), 1000);
-    setTimeout(() => endAudio(lightSwitch), 1900);
-    setTimeout(() => removeElementOpacity("text"), 3000);
-    setTimeout(() => lightSwitch.play(), 3000);
-    setTimeout(() => endAudio(lightSwitch), 3900);
     setTimeout(() => {
+        removeElementOpacity("upper");
+        removeElementOpacity("text");
         removeElementOpacity("verify");
+        removeElementOpacity("login");
         setTimeout(() => {
             removeElement("upper");
             removeElement("text");
@@ -45,18 +42,16 @@ function main() {
             removeElement("login");
             text("a1b", "Hello ellie")
             a1a.style.display = "block";
+            setTimeout(() => {
+                document.getElementById("a1b").style.opacity = 1;
+            }, 300);
         }, 500);
-    }, 4000);
-    setTimeout(() => {document.getElementById("a1b").style.opacity = 1;}, 8000);
+    }, 800);
+    setTimeout(() => {document.getElementById("a1b").style.opacity = 0;}, 3600);
     setTimeout(() => {
-        document.getElementById("a1b").style.opacity = 0;
-        setTimeout(() => {
-            text("a1a", "Ùm tui là tui thấy mà, bà vẫn còn nhớ chuyện đó những vẫn muốn thử lại lần nữa. Không thù hay không quên gì cả chỉ là tui nhớ mà vẫn chưa sẵn sàng, tui vẫn còn đau sau buổi tối hôm đó, tui thực sự cần thời gian, tui không muốn tiếp tục khi cảm xúc tui vẫn chưa ổn định. Bà buồn nhiều tui cũng xót, tích cực lên nha!");
-        }, 2000);
-        setTimeout(() => {
-            a1a.style.opacity = 1;
-        }, 3000);
-    }, 10000);
+        text("a1a", "Ùm tui là tui thấy mà, bà vẫn còn nhớ chuyện đó những vẫn muốn thử lại lần nữa. Không thù hay không quên gì cả chỉ là tui nhớ mà vẫn chưa sẵn sàng, tui vẫn còn đau sau buổi tối hôm đó, tui thực sự cần thời gian, tui không muốn tiếp tục khi cảm xúc tui vẫn chưa ổn định.\nBà buồn nhiều tui cũng xót, tích cực lên nha!");
+        setTimeout(() => {a1a.style.opacity = 1;}, 4600);
+    }, 2000);
 }
 function wrong() {
     notification("Incorrect, please try again!");
