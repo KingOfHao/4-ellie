@@ -33,6 +33,7 @@
     flex-direction: column;
     align-items: center;
     gap: 20px;
+    transition: 0.5s ease-in-out;
 }
 #display > :empty {
     display: none;
@@ -80,6 +81,7 @@ html {
     position: relative;
     display: block;
     margin: auto;
+    transition: 0.5s ease-in-out;
 }
 #bornon:focus ~ .placeholder, #bornon:valid ~ .placeholder{
     top: -69px;
@@ -95,6 +97,7 @@ html {
     margin-bottom: 0%;
     padding-bottom: 0%;
     -webkit-text-size-adjust: 80%;
+    transition: 0.5s ease-in-out;
 }
 #notification {
     position: absolute;
