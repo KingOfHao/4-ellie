@@ -44,14 +44,14 @@ function main() {
             a1a.style.display = "block";
             setTimeout(() => {
                 document.getElementById("a1b").style.opacity = 1;
-            }, 300);
+            }, 1300);
         }, 500);
     }, 800);
-    setTimeout(() => {document.getElementById("a1b").style.opacity = 0;}, 4600);
+    setTimeout(() => {document.getElementById("a1b").style.opacity = 0;}, 5600);
     setTimeout(() => {
         text("a1a", "Ùm tui thấy mà, bà vẫn còn nhớ chuyện đó nhưng vẫn muốn thử lại lần nữa. Không thù hay không quên gì cả chỉ là tui nhớ mà vẫn chưa sẵn sàng thôi. Tui vẫn còn đau sau buổi tối hôm đó, tui thực sự cần thời gian vì tui không muốn tiếp tục khi cảm xúc tui vẫn chưa ổn định.\nBà buồn nhiều tui cũng xót, tích cực lên nha!");
     }, 2000);
-    setTimeout(() => {a1a.style.opacity = 1;}, 6600);
+    setTimeout(() => {a1a.style.opacity = 1;}, 7600);
 }
 function wrong() {
     notification("Incorrect, please try again!");
