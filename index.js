@@ -28,7 +28,7 @@ function createElement(element, id, parent) {
     document.getElementById(parent).append(el);
 }
 function main() {
-    lightSwitch.currentTime = 0;
+    theme.currentTime = 0;
     a1a.style.opacity = 0;
     document.getElementById("a1b").style.opacity = 0;
     setTimeout(() => {
