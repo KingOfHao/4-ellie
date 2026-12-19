@@ -28,7 +28,10 @@ function createElement(element, id, parent) {
     document.getElementById(parent).append(el);
 }
 function main() {
-    theme.currentTime = 0;
+    theme.play().then(() => {
+        theme.pause();
+        theme.currentTime = 0;
+    }).catch(() => {});
     a1a.style.opacity = 0;
     document.getElementById("a1b").style.opacity = 0;
     setTimeout(() => {
@@ -52,7 +55,7 @@ function main() {
         text("a1a", "Currently, Im takin the final examinations so after Jan 3 Ima be in ur area, maybe at Highlands r Gongcha on D7 street in the morning. Ima have some drinks there and do ma job. Hopefully Ima see ur figure somewhere around there.. Ngl its harsh to decide either chasing u again r simply leave u ur own space cuz I can hardly see ur present feelings for me... Im sry but if ur reading ts, js know that Ima be there and still always be by ur side tho.");
     }, 2000);
     setTimeout(() => {
-        theme.play();
+        theme.play().catch(err => console.log("Lỗi phát nhạc:", err));
         a1a.style.opacity = 1;
     }, 7600);
 }
