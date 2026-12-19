@@ -5,6 +5,7 @@ let x = 0;
 let y;
 let z;
 var lightSwitch = new Audio('media/lightSwitchSound.mp3');
+var theme = new Audio('media/theme.mp3');
 
 const a1a = document.getElementById("a1a");
 
@@ -48,7 +49,7 @@ function main() {
     }, 800);
     setTimeout(() => {document.getElementById("a1b").style.opacity = 0;}, 5600);
     setTimeout(() => {
-        text("a1a", "Currently, Im takin the final examinations so after Jan 3 Ima be in ur area, maybe at Highlands r Gongcha on D7 street in the morning. Ima have some drinks there and do ma job. Hopefully Ill find u somewhere around there. Ngl its harsh to decide either chasing u again r simply leave u ur own space cuz I can hardly see ur present feelings for me... Im sry but if ur reading ts, js know that Ima be there and still always be by ur side tho.");
+        text("a1a", "Currently, Im takin the final examinations so after Jan 3 Ima be in ur area, maybe at Highlands r Gongcha on D7 street in the morning. Ima have some drinks there and do ma job. Hopefully Ima see ur figure somewhere around there.. Ngl its harsh to decide either chasing u again r simply leave u ur own space cuz I can hardly see ur present feelings for me... Im sry but if ur reading ts, js know that Ima be there and still always be by ur side tho.");
     }, 2000);
     setTimeout(() => {a1a.style.opacity = 1;}, 7600);
 }
