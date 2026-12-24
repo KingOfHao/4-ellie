@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-16">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Me</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="media/derpy.png">
@@ -13,18 +13,21 @@
         <div id="login">
             <p id="upper">Enter ur uni</p>
             <div id="text">
-                <input required="" type="text" inputmode="text" maxlength="4" id="bornon">
-                <label class="placeholder">university</label>
+                <input required="" type="text" inputmode="text" maxlength="4" id="bornon" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+                <label class="placeholder" for="bornon">university</label>
             </div>
-            <button id="verify" onclick="verify()">click here to verify
+            <button type="button" id="verify" onclick="verify()">click here to verify
                 <div id="left"></div>
                 <div id="right"></div>
             </button>
         </div>
-        <p id="notification"></p>
+        <p id="notification" role="status"></p>
         <div id="a1a"></div>
     </div>
     <div id="a1b"></div>
+    <button id="noel" type="button" aria-label="Giáng sinh" onclick="openLetter()">
+        <span aria-hidden="true">&#127876;</span>
+    </button>
     <script src="index.js"></script>
     
 </body>
