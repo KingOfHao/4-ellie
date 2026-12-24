@@ -1,14 +1,17 @@
 @font-face {
     font-family: 'ImperialScript';
     src: url('fonts/ImperialScript-Regular.woff2') format('woff2');
+    font-display: swap;
 }
 @font-face {
     font-family: 'LeagueScript';
     src: url('fonts/LeagueScript.woff2') format('woff2');
+    font-display: swap;
 }
 @font-face {
     font-family: 'Pecita';
     src: url('fonts/Pecita.woff2') format('woff2');
+    font-display: swap;
 }
 #display{
     display: flex;
@@ -16,14 +19,12 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    padding: none;
     flex-direction: column;
     text-align: center;
     justify-content: center;
     align-items: center;
     height: 100vh;
     width: 80vw;
-    margin: none;
     box-sizing: border-box;
     bottom: 50%;
     height: 100dvh;
@@ -40,13 +41,6 @@
 }
 #display > p {
     margin: 0;
-}
-#a7a, #a9a {
-  display: flex;
-  flex-direction: row;
-  justify-content: left;
-  align-items: center;
-  gap: 100px;
 }
 html {
     scroll-behavior: smooth;
@@ -193,7 +187,68 @@ body{
     height: 100vh;
     height: 100dvh;
 }
-@keyframes textLoading{
-    from{width: 0;}
-    to{width: 100%;}
+/* ===== Nút Noel ===== */
+#noel {
+    position: fixed;
+    right: 0;
+    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    width: 104px;
+    height: 72px;
+    padding: 6px;                 /* viền đỏ quanh hình tròn */
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    border: none;
+    border-radius: 36px 0 0 36px; /* = nửa chiều cao, bo đồng tâm với hình tròn */
+    background: #c8102e;
+    box-shadow: 0 4px 18px rgba(200, 16, 46, 0.45);
+    cursor: pointer;
+    transform: translateX(120%);  /* nằm ngoài màn hình */
+    visibility: hidden;
+    transition: transform 0.8s cubic-bezier(.22, 1, .36, 1), width 0.3s ease, visibility 0s 0.8s;
+}
+#noel.show {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.8s cubic-bezier(.22, 1, .36, 1), width 0.3s ease;
+}
+#noel:hover, #noel:focus-visible { width: 118px; }
+#noel:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+#noel span {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    line-height: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    #noel, #noel.show { transition: none; }
+}
+
+/* ===== Tương thích mọi màn hình ===== */
+/* lớp "Hello ellie" trong suốt không được chặn chạm/cuộn */
+#a1b { pointer-events: none; font-size: clamp(44px, 14vw, 80px); }
+#upper { font-size: clamp(48px, 17vw, 85px); }
+#verify { width: min(400px, 100%); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#left { left: 75%; }
+#right { right: 75%; }
+#verify:hover #right, #verify:hover #left, #verify:focus #right, #verify:focus #left { width: 25%; }
+@media (max-width: 480px) {
+    #left, #right { top: 100%; }
+}
+#noel { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* khung chữ kết thúc phía trên nút, chữ dài thì cuộn */
+#a1a {
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(100vh - 116px);
+    height: calc(100dvh - 116px - env(safe-area-inset-bottom, 0px));
+    margin-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: 8px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
 }
