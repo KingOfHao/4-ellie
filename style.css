@@ -111,15 +111,18 @@ html {
     font-size: 20px;
     letter-spacing: 3px;
     position: relative;
-    width: 400px;
+    white-space: nowrap;
     height: 30px;
     transition: 0.5s ease-in-out;
 }
 #verify:hover{
     color: #adb0ae;
 }
-#verify:hover #right, #verify:hover #left, #verify:focus #right, #verify:focus #left{
-    width: 100px;
+#verify:hover #right, #verify:hover #left,
+#verify:focus #right, #verify:focus #left,
+#verify:active #right, #verify:active #left{
+    /* dài tối đa 90px, tự ngắn lại khi màn hình hẹp */
+    width: clamp(0px, calc((96vw - 100%) / 2 - 14px), 90px);
     background-color: #e1e6e3;
 }
 #verify:focus{
@@ -130,20 +133,19 @@ html {
     box-shadow: 0 0 5px #ffffff, 0 0 10px #ffffff, 0 0 20px #ffffff;
 }
 #left, #right{
-    width: 1px;
+    width: 0;
     top: 50%;
     height: 1px;
     background: none;
     position: absolute;
     transition: 0.3s ease-in-out;
 }
+/* vạch bắt đầu ngoài mép chữ 14px nên không thể đè lên chữ */
 #left{
-    float: left;
-    left: 300px;
+    left: calc(100% + 14px);
 }
 #right{
-    float: right;
-    right: 300px;
+    right: calc(100% + 14px);
 }
 body{
     margin: 0;
@@ -233,18 +235,7 @@ body{
 /* lớp "Hello ellie" trong suốt không được chặn chạm/cuộn */
 #a1b { pointer-events: none; font-size: clamp(44px, 14vw, 80px); }
 #upper { font-size: clamp(48px, 17vw, 85px); }
-#verify { width: min(400px, 100%); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-/* hai vạch luôn nằm hai bên chữ, dài tối đa 100px, ngắn lại trên màn hẹp */
-#verify { width: min(400px, 96vw); --line: clamp(24px, calc((100% - 220px) / 2), 100px); }
-#left { left: calc(100% - var(--line)); }
-#right { right: calc(100% - var(--line)); }
-#verify:hover #left, #verify:hover #right,
-#verify:focus #left, #verify:focus #right,
-#verify:active #left, #verify:active #right {
-    width: var(--line);
-    background-color: #e1e6e3;
-}
-#verify:active { text-shadow: 0 0 5px #ffffff, 0 0 10px #ffffff, 0 0 20px #ffffff; }
+#verify { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 #noel { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 /* khung chữ kết thúc phía trên nút, chữ dài thì cuộn */
 #a1a {
