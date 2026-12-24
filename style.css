@@ -234,12 +234,17 @@ body{
 #a1b { pointer-events: none; font-size: clamp(44px, 14vw, 80px); }
 #upper { font-size: clamp(48px, 17vw, 85px); }
 #verify { width: min(400px, 100%); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-#left { left: 75%; }
-#right { right: 75%; }
-#verify:hover #right, #verify:hover #left, #verify:focus #right, #verify:focus #left { width: 25%; }
-@media (max-width: 480px) {
-    #left, #right { top: 100%; }
+/* hai vạch luôn nằm hai bên chữ, dài tối đa 100px, ngắn lại trên màn hẹp */
+#verify { width: min(400px, 96vw); --line: clamp(24px, calc((100% - 220px) / 2), 100px); }
+#left { left: calc(100% - var(--line)); }
+#right { right: calc(100% - var(--line)); }
+#verify:hover #left, #verify:hover #right,
+#verify:focus #left, #verify:focus #right,
+#verify:active #left, #verify:active #right {
+    width: var(--line);
+    background-color: #e1e6e3;
 }
+#verify:active { text-shadow: 0 0 5px #ffffff, 0 0 10px #ffffff, 0 0 20px #ffffff; }
 #noel { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 /* khung chữ kết thúc phía trên nút, chữ dài thì cuộn */
 #a1a {
