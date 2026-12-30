@@ -48,35 +48,15 @@ function main() {
     }, 800);
     setTimeout(() => {document.getElementById("a1b").style.opacity = 0;}, 5600);
     setTimeout(() => {
-        text("a1a", "Currently, Im takin the final examinations so after Jan 3 Ima be in ur area, maybe at Highlands r Gongcha on D7 street in the morning. Ima have some drinks there and do ma job. Hopefully Ima see ur figure somewhere around there.. Ngl its harsh to decide either chasing u again r simply leave u ur own space cuz I can hardly see ur present feelings for me... Im sry but if ur reading ts, js know that Ima be there and still always be by ur side tho.");
+        text("a1a", "");
     }, 2000);
     setTimeout(() => {
         theme.muted = false;
         const playing = theme.play();
         if (playing) playing.catch(() => {});
         a1a.style.opacity = 1;
-        // chờ chữ hiện xong (transition 0.5s) rồi nút mới trượt vào
-        setTimeout(() => document.getElementById("noel").classList.add("show"), 500);
     }, 7600);
 }
-function openLetter() {
-    const noel = document.getElementById("noel");
-    noel.disabled = true;
-    noel.classList.remove("show");      // nút trượt ra khỏi màn hình
-    a1a.style.opacity = 0;              // chữ cũ mờ đi
-    setTimeout(() => {
-        text("a1a", "processing...");
-        a1a.style.opacity = 1;
-        setTimeout(goToLink, 1500);
-    }, 800);
-}
-function goToLink() {
-    window.location.href = "https://thu-giang-sinh.vercel.app/";
-}
-// bấm "Quay lại" từ trang thư: tải lại trang để không kẹt ở "processing..."
-window.addEventListener("pageshow", (event) => {
-    if (event.persisted) window.location.reload();
-});
 let wrongTimer;
 function wrong() {
     notification("Incorrect, please try again!");
